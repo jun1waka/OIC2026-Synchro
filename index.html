@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>非同期通信デモ（Promise / async・await）</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <h1>非同期通信デモ</h1>
+    <p class="lead">ボタンを押すと、処理が <strong>どの順番で実行されるか</strong> が下のログに表示されます。</p>
+
+    <!-- ① 実行順 -->
+    <section class="card">
+        <h2>① 同期 vs 非同期（実行順）</h2>
+        <p>setTimeout は「予約だけして次に進む」ため、A → C → B の順になります。</p>
+        <button class="btn" data-demo="order">実行順を見る</button>
+    </section>
+
+    <!-- ② コールバック地獄 -->
+    <section class="card">
+        <h2>② コールバック地獄</h2>
+        <p>コールバックを入れ子にすると、処理は動くものの読みにくくなります。</p>
+        <button class="btn" data-demo="callback">コールバックで順番に実行</button>
+    </section>
+
+    <!-- ③ Promise -->
+    <section class="card">
+        <h2>③ Promise（then / catch）</h2>
+        <p>成功すると then、失敗すると catch が呼ばれます。ボタンで成功・失敗を切り替えられます。</p>
+        <button class="btn" data-demo="promise-ok">成功する Promise</button>
+        <button class="btn btn-danger" data-demo="promise-ng">失敗する Promise</button>
+    </section>
+
+    <!-- ④ async / await -->
+    <section class="card">
+        <h2>④ async / await</h2>
+        <p>Promise を同期処理のように書けます。3人のユーザーを「順番に」取得します。</p>
+        <button class="btn" data-demo="await-serial">順番に取得（await を3回）</button>
+        <button class="btn" data-demo="await-parallel">まとめて取得（Promise.all）</button>
+    </section>
+
+    <!-- ⑤ fetch -->
+    <section class="card">
+        <h2>⑤ fetch（実際の通信）</h2>
+        <p>テスト用 API からユーザー情報を取得します（インターネット接続が必要）。</p>
+        <button class="btn" data-demo="fetch">ユーザー情報を取得</button>
+    </section>
+
+    <!-- ⑥ Promise の便利メソッド -->
+    <section class="card">
+        <h2>⑥ Promise の便利メソッド（all / allSettled / race / any）</h2>
+        <p>複数の Promise をまとめて扱う4つの方法のちがいを確かめます。1つ失敗するタスクを混ぜてあります。</p>
+        <button class="btn" data-demo="all">all（全部成功で次へ）</button>
+        <button class="btn" data-demo="allSettled">allSettled（全部待つ）</button>
+        <button class="btn" data-demo="race">race（一番早い）</button>
+        <button class="btn" data-demo="any">any（一番早い成功）</button>
+    </section>
+
+    <!-- ログ表示エリア -->
+    <section class="log-area">
+        <div class="log-header">
+            <h2>実行ログ</h2>
+            <button id="clear-log" class="btn btn-ghost">クリア</button>
+        </div>
+        <div id="log"></div>
+    </section>
+
+    <script src="js/demo.js"></script>
+</body>
+
+</html>
